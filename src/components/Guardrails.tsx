@@ -11,7 +11,7 @@ import type { Settings } from "../types";
 
 interface GuardrailsProps {
   settings: Settings;
-  onSave: (next: Settings) => void;
+  onSave: (next: Settings) => Promise<boolean> | boolean;
 }
 
 type SettingsTab = "checks" | "timers" | "blocked";
@@ -41,7 +41,7 @@ export function Guardrails({ settings, onSave }: GuardrailsProps) {
     setDraft(next);
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     const next: Settings = {
       ...draft,
       blocked_domains: domainsText
@@ -53,10 +53,12 @@ export function Guardrails({ settings, onSave }: GuardrailsProps) {
         .map((s) => s.trim())
         .filter(Boolean),
     };
-    dirtyRef.current = false;
-    onSave(next);
-    setSavedFlash(true);
-    window.setTimeout(() => setSavedFlash(false), 1600);
+    const ok = await onSave(next);
+    if (ok) {
+      dirtyRef.current = false;
+      setSavedFlash(true);
+      window.setTimeout(() => setSavedFlash(false), 1600);
+    }
   };
 
   const domainCount = domainsText.split(/\r?\n/).filter((s) => s.trim()).length;

@@ -57,11 +57,18 @@ export default function App() {
   const streamRef = useRef<MediaStream | null>(null);
   const trackerRef = useRef<LightweightVisionTracker | null>(null);
   const snapshotRef = useRef<AppSnapshot | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
   snapshotRef.current = snapshot;
 
   const notify = (text: string, ok = true) => {
     setToast({ text, ok });
-    window.setTimeout(() => setToast(null), 3200);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimerRef.current = null;
+    }, 3200);
   };
 
   useEffect(() => {
@@ -92,6 +99,17 @@ export default function App() {
       lenis.destroy();
     };
   }, []);
+
+  // Re-attach the active webcam MediaStream whenever <video> mounts (e.g. starting from Focus Hub or switching tabs)
+  useEffect(() => {
+    if (!cameraEnabled || !streamRef.current) return;
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.srcObject !== streamRef.current) {
+      video.srcObject = streamRef.current;
+    }
+    void video.play().catch(() => {});
+  }, [cameraEnabled, activeTab]);
 
   useEffect(() => {
     if (!cameraEnabled) return;
@@ -359,6 +377,7 @@ export default function App() {
                   onSave={async (next) => {
                     const res = await saveSettings(next);
                     notify(res.message, res.ok);
+                    return res.ok;
                   }}
                 />
               )}
