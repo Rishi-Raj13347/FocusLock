@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusLock — Study Accountability Hub</title>
+  <meta name="description" content="Local AI study guard that monitors desk focus, blocks distractions, and enforces accountability." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="clay-orb clay-orb-a" aria-hidden="true"></div>
+  <div class="clay-orb clay-orb-b" aria-hidden="true"></div>
+  <div class="app-shell">
+    <!-- Left Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8.5a2 2 0 1 1 4 0V10"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">FocusLock</div>
+          <div class="brand-sub">LOCAL AI STUDY GUARD</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-tab="hub" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Focus Hub
+        </button>
+        <button class="nav-btn" data-tab="camera">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          Camera Lab
+        </button>
+        <button class="nav-btn" data-tab="rewards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><rect x="2" y="7" width="20" height="5" rx="1"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          Reward Store
+        </button>
+        <button class="nav-btn" data-tab="shame">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Wall of Shame
+        </button>
+        <button class="nav-btn" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Guardrails
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill-row">
+          <span class="dot" id="ws-dot"></span>
+          <span id="ws-label">Connecting...</span>
+        </div>
+        <div class="status-pill-row">
+          <span class="dot" id="cam-dot"></span>
+          <span id="cam-label">Camera idle</span>
+        </div>
+        <div class="status-pill-row">
+          <span class="dot" id="ext-dot"></span>
+          <span id="ext-label">Extension offline</span>
+        </div>
+        <button class="theme-toggle-btn" id="btn-theme-toggle" type="button" aria-label="Switch color theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <span id="theme-toggle-label">Light Clay</span>
+        </button>
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          100% local AI · zero cloud uploads
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- Top Telemetry Bar -->
+      <header class="topbar">
+        <div class="state-badge idle" id="state-badge">IDLE</div>
+        <div class="topbar-metrics">
+          <div class="mini-metric">
+            <span class="mm-label">TOKENS</span>
+            <span class="mm-val emerald" id="top-tokens">0.0</span>
+          </div>
+          <div class="mini-metric">
+            <span class="mm-label">DEBT</span>
+            <span class="mm-val crimson" id="top-debt">0:00</span>
+          </div>
+          <div class="mini-metric">
+            <span class="mm-label">COMBO</span>
+            <span class="mm-val violet" id="top-combo">1.00x</span>
+          </div>
+          <div class="mini-metric">
+            <span class="mm-label">STREAK</span>
+            <span class="mm-val amber" id="top-streak">0d</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn ghost sm" id="btn-bio-break" title="1 free quick bio break per hour">Bio Break</button>
+          <button class="btn danger-outline sm" id="btn-open-quit" style="display:none;">End Session</button>
+        </div>
+      </header>
+
+      <!-- Active Break / Unlock Banner -->
+      <div class="unlock-banner" id="unlock-banner" style="display:none;">
+        <div>
+          <strong id="unlock-title">Break Unlocked</strong>
+          <span id="unlock-desc"> — Blocked sites are temporarily open</span>
+        </div>
+        <div class="unlock-banner-right">
+          <span class="unlock-timer" id="unlock-timer">00:00</span>
+          <button class="btn sm ghost" id="btn-end-break">Back to Study Now</button>
+        </div>
+      </div>
+
+      <!-- Warning Strip -->
+      <div class="warning-banner" id="warning-banner" style="display:none;">
+        <div class="warn-text">
+          <strong id="warn-title">WARNING: Distraction detected!</strong>
+          <span id="warn-detail">Return to focus immediately</span>
+        </div>
+        <div class="warn-bar-wrap">
+          <div class="warn-bar" id="warn-bar"></div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 1: FOCUS HUB ===== -->
+      <section class="tab-panel active" id="tab-hub">
+        <!-- Accountability Strip: Decay Timer, Reactive Clay Plant, Goal vs Reality, Self-Trust & Rescue Hatch -->
+        <div class="card guilt-strip" id="guilt-strip" data-state="idle">
+          <div class="guilt-companion">
+            <div class="plant-well" id="plant-well" title="Your study companion perks up when you study and wilts when neglected">
+              <svg id="clay-plant-svg" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+                <ellipse cx="32" cy="52" rx="16" ry="5" fill="rgba(0,0,0,0.22)"/>
+                <path d="M20 38h24l-3 14H23z" fill="#b86b4f"/>
+                <rect x="17" y="34" width="30" height="6" rx="3" fill="#cf7f61"/>
+                <g id="plant-stem" style="transform-origin:32px 35px; transition:transform 480ms cubic-bezier(0.34,1.56,0.64,1);">
+                  <path d="M32 35 C32 25 32 19 32 14" stroke="#6ea884" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                  <ellipse cx="24" cy="22" rx="9" ry="5" transform="rotate(-24 24 22)" fill="#79c496"/>
+                  <ellipse cx="40" cy="20" rx="9" ry="5" transform="rotate(24 40 20)" fill="#66b082"/>
+                  <circle cx="32" cy="12" r="4.5" fill="#e5b562"/>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <div class="guilt-kicker" id="guilt-kicker">STREAK DECAY COUNTDOWN</div>
+              <div class="guilt-headline" id="guilt-headline">Save today from being a zero day</div>
+              <div class="muted sm" id="guilt-sub">Even 5 focused minutes flips your companion upright and clears idle pressure.</div>
+            </div>
+          </div>
+
+          <div class="guilt-metrics">
+            <div class="guilt-cell">
+              <span class="guilt-lbl">STREAK EXPIRES IN</span>
+              <strong class="guilt-val" id="streak-decay-timer">--:--</strong>
+            </div>
+            <div class="guilt-cell">
+              <span class="guilt-lbl">PROMISED / ACTUAL</span>
+              <strong class="guilt-val" id="goal-vs-reality">120m / 0m</strong>
+            </div>
+            <div class="guilt-cell">
+              <span class="guilt-lbl">SELF-TRUST SCORE</span>
+              <strong class="guilt-val" id="self-trust-score">100%</strong>
+            </div>
+          </div>
+
+          <div class="guilt-actions">
+            <button class="btn primary sm" id="btn-rescue-5m" type="button">Just Do 5 Minutes</button>
+            <button class="btn ghost sm" id="btn-past-letter" type="button">Past-Self Letter</button>
+            <button class="btn ghost sm" id="btn-recovery-mode" type="button" aria-pressed="false" title="Log genuine illness or burnout to soften accountability copy">Recovery Day</button>
+          </div>
+        </div>
+
+        <div class="hub-grid">
+          <!-- Session Timer Card -->
+          <div class="card timer-card">
+            <div class="timer-top">
+              <div class="ring-wrap">
+                <svg class="progress-ring" viewBox="0 0 220 220">
+                  <circle class="ring-bg" cx="110" cy="110" r="94" />
+                  <circle class="ring-fg" id="ring-fg" cx="110" cy="110" r="94" stroke-dasharray="590.6" stroke-dashoffset="590.6" />
+                </svg>
+                <div class="ring-center">
+                  <div class="ring-time" id="main-timer">00:00:00</div>
+                  <div class="ring-sub" id="main-goal-label">Goal: 2h 00m</div>
+                  <div class="ring-hp">
+                    <span>HP</span>
+                    <div class="hp-track"><div class="hp-fill" id="hp-fill" style="width:100%"></div></div>
+                    <span id="hp-val">100</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="session-controls">
+                <label class="field-label" for="subject-input">Current study focus</label>
+                <input type="text" id="subject-input" class="input" placeholder="e.g. Calculus Ch.5, Physics, Python" value="Deep Study" autocomplete="off" />
+
+                <div class="preset-row">
+                  <button class="chip" data-mins="30">30m</button>
+                  <button class="chip" data-mins="60">60m</button>
+                  <button class="chip active" data-mins="120">2h Jackpot</button>
+                  <button class="chip" data-mins="180">3h</button>
+                </div>
+
+                <div class="action-row">
+                  <button class="btn primary lg" id="btn-start-session">Start Focus Lock</button>
+                  <button class="btn ghost sm" id="btn-test-breach" title="Preview the alarm & written excuse lock">Test Breach</button>
+                </div>
+
+                <div class="milestone-box">
+                  <div class="milestone-head">
+                    <span>2-Hour Milestone Bonus</span>
+                    <span id="milestone-label">0% · +30 Tokens</span>
+                  </div>
+                  <div class="milestone-track">
+                    <div class="milestone-fill" id="milestone-fill" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stats-strip">
+              <div class="stat-box">
+                <div class="stat-k">Session Earned</div>
+                <div class="stat-v emerald" id="stat-session-tok">+0.0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-k">Study Debt</div>
+                <div class="stat-v crimson" id="stat-debt">0:00</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-k">Today Focused</div>
+                <div class="stat-v cyan" id="stat-today-focus">0m</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-k">Today Breaches</div>
+                <div class="stat-v amber" id="stat-today-breach">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini Camera Guard Card -->
+          <div class="card cam-mini-card">
+            <div class="card-head">
+              <h3>Live Camera Guard</h3>
+              <span class="badge" id="ai-device-badge">AI Loading...</span>
+            </div>
+            <div class="cam-stage mini">
+              <video id="cam-video-mini" autoplay playsinline muted></video>
+              <canvas id="cam-canvas-mini"></canvas>
+              <div class="cam-off-overlay" id="cam-off-overlay">
+                <div class="cam-off-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+                <div class="cam-off-text">Enable camera to activate local AI focus monitoring</div>
+                <button class="btn primary sm" id="btn-enable-cam">Enable Camera</button>
+              </div>
+            </div>
+            <div class="cam-mini-meta">
+              <span class="pill" id="pill-person">Person: —</span>
+              <span class="pill" id="pill-phone">Phone: —</span>
+              <span class="pill" id="pill-gaze">Gaze: —</span>
+            </div>
+            <div class="cam-mini-actions">
+              <button class="btn ghost sm" id="btn-calibrate-mini">Calibrate Gaze</button>
+              <button class="btn ghost sm" id="btn-stop-cam" style="display:none;">Stop Cam</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study Launchpad -->
+        <div class="card">
+          <div class="card-head">
+            <h3>Allowed Study Launchpad</h3>
+            <span class="muted">Always permitted during focus lock · Distracting sites & Shorts get blocked by the extension</span>
+          </div>
+          <div class="launchpad-grid">
+            <a class="launch-tile" href="https://www.google.com" target="_blank" rel="noopener noreferrer">
+              <div class="launch-icon">G</div>
+              <div>
+                <div class="launch-title">Google</div>
+                <div class="launch-desc">Search, Docs, Scholar</div>
+              </div>
+            </a>
+            <a class="launch-tile" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">
+              <div class="launch-icon">YT</div>
+              <div>
+                <div class="launch-title">YouTube</div>
+                <div class="launch-desc">Focus Tube · Shorts blocked</div>
+              </div>
+            </a>
+            <a class="launch-tile" href="https://music.youtube.com" target="_blank" rel="noopener noreferrer">
+              <div class="launch-icon">YM</div>
+              <div>
+                <div class="launch-title">YouTube Music</div>
+                <div class="launch-desc">Auto-pauses on breach</div>
+              </div>
+            </a>
+            <a class="launch-tile" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">
+              <div class="launch-icon">AI</div>
+              <div>
+                <div class="launch-title">Gemini</div>
+                <div class="launch-desc">AI study tutor &amp; notes</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 2: CAMERA AI LAB ===== -->
+      <section class="tab-panel" id="tab-camera">
+        <div class="cam-lab-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3>Local AI Vision Feed</h3>
+              <span class="badge" id="ai-lab-badge">Waiting...</span>
+            </div>
+            <div class="cam-stage large">
+              <video id="cam-video-lab" autoplay playsinline muted></video>
+              <canvas id="cam-canvas-lab"></canvas>
+              <div class="cam-off-overlay" id="cam-off-lab">
+                <div class="cam-off-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+                <div class="cam-off-text">Camera is turned off</div>
+                <button class="btn primary sm" id="btn-enable-cam-lab">Enable Camera</button>
+              </div>
+            </div>
+            <div class="cam-telemetry">
+              <span>Status: <strong id="lab-status">—</strong></span>
+              <span>Yaw: <strong id="lab-yaw">0.00</strong></span>
+              <span>Pitch: <strong id="lab-pitch">0.00</strong></span>
+              <span>Latency: <strong id="lab-latency">0 ms</strong></span>
+              <span>Luma: <strong id="lab-luma">0</strong></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Calibration & AI Tuning</h3>
+            <p class="muted sm">Look straight at your monitor and press Calibrate so head-turn alerts match your exact webcam angle.</p>
+            <button class="btn primary full" id="btn-calibrate-lab">Calibrate Neutral Gaze</button>
+
+            <div class="form-stack">
+              <label class="toggle-row">
+                <span>Notebook Mode (relax downward pitch for writing)</span>
+                <input type="checkbox" id="cam-notebook-mode" />
+              </label>
+              <label class="toggle-row">
+                <span>Phone Detection (cell phone class)</span>
+                <input type="checkbox" id="cam-phone-toggle" />
+              </label>
+              <label class="toggle-row">
+                <span>Head Gaze Tracking (looking away)</span>
+                <input type="checkbox" id="cam-gaze-toggle" />
+              </label>
+
+              <div class="slider-row">
+                <div class="slider-head"><span>Person Confidence</span><span id="val-person-conf">0.45</span></div>
+                <input type="range" id="rng-person-conf" min="0.25" max="0.80" step="0.05" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Phone Confidence</span><span id="val-phone-conf">0.42</span></div>
+                <input type="range" id="rng-phone-conf" min="0.25" max="0.80" step="0.05" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Head Turn Yaw Limit</span><span id="val-yaw-thr">0.34</span></div>
+                <input type="range" id="rng-yaw-thr" min="0.18" max="0.65" step="0.02" />
+              </div>
+
+              <button class="btn ghost full" id="btn-save-cam-settings">Save AI Settings</button>
+            </div>
+
+            <div class="info-box">
+              <strong>Anti-Cheat Protection Active:</strong>
+              <ul>
+                <li>Covering the camera or turning off lights triggers <em>Camera Blocked</em></li>
+                <li>Freezing a static photo triggers <em>Camera Frozen</em></li>
+                <li>Closing this window mid-session triggers <em>Camera Feed Lost</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 3: REWARD STORE ===== -->
+      <section class="tab-panel" id="tab-rewards">
+        <div class="reward-hero card">
+          <div>
+            <div class="muted sm">SPENDABLE ENTERTAINMENT TOKENS</div>
+            <div class="big-tokens"><span id="store-tokens">0.0</span> <span class="unit">Tokens</span></div>
+            <div class="muted sm">1 Token ≈ 1 min entertainment unlock · Hit 2 hours for +30 bonus tokens!</div>
+          </div>
+          <div class="debt-lock-box" id="debt-lock-box" style="display:none;">
+            <div class="debt-lock-title">Redeem Locked by Study Debt</div>
+            <div id="debt-lock-text">Pay off 0:00 of Study Debt with focused study before unlocking rewards.</div>
+          </div>
+          <div class="quick-unlock-box">
+            <div class="muted sm">Quick Unlock</div>
+            <div class="action-row">
+              <button class="btn ghost sm" data-quick="5">5m (5t)</button>
+              <button class="btn ghost sm" data-quick="15">15m (15t)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rewards-grid" id="rewards-grid"></div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>+ Create Custom Reward</h3>
+            <div class="form-stack">
+              <input class="input" id="rew-title" placeholder="Reward title (e.g. 1 Episode Anime)" />
+              <input class="input" id="rew-desc" placeholder="Short description" />
+              <div class="inline-inputs">
+                <input class="input" id="rew-cost" type="number" min="1" placeholder="Cost (tokens)" value="20" />
+                <input class="input" id="rew-mins" type="number" min="0" placeholder="Unlock mins" value="20" />
+                <input class="input" id="rew-icon" placeholder="Icon" value="🎮" style="max-width:74px" />
+              </div>
+              <button class="btn primary" id="btn-add-reward">Add Reward</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Token Ledger</h3>
+            <div class="ledger-list" id="ledger-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 4: WALL OF SHAME ===== -->
+      <section class="tab-panel" id="tab-shame">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>Chain Calendar (Last 14 Days)</h3>
+              <span class="muted sm">Solid pills = streak kept · Hollow craters = missed</span>
+            </div>
+            <div class="chain-grid" id="chain-calendar"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Top Excuse Breakdown</h3>
+              <span class="muted sm">Self-confrontation across logged breaches</span>
+            </div>
+            <div class="excuse-chart" id="excuse-chart"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Last 7 Days Focus Minutes</h3>
+            <span class="muted">Every minute you stay locked in builds your streak & token bank</span>
+          </div>
+          <div class="bar-chart" id="weekly-chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Wall of Shame — Logged Excuses</h3>
+            <span class="muted">Every time you left, pulled out a phone, or got distracted</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Trigger</th>
+                  <th>Away</th>
+                  <th>Penalty</th>
+                  <th>Written Reason</th>
+                </tr>
+              </thead>
+              <tbody id="shame-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Study Sessions</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Focused</th>
+                  <th>Tokens</th>
+                  <th>Breaches</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sessions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB 5: SETTINGS & GUARDRAILS ===== -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="two-col">
+          <div class="card">
+            <h3>Accountability & Economy</h3>
+            <div class="form-stack">
+              <label class="field-label">Strictness Mode</label>
+              <select class="input" id="set-strictness">
+                <option value="punishing">Punishing (Full Debt + Token Loss + Repeat Pledge)</option>
+                <option value="balanced">Balanced (Half Debt + Moderate Penalties)</option>
+                <option value="chill">Chill (Warnings + Excuse Log, No Debt)</option>
+              </select>
+
+              <div class="inline-inputs">
+                <div>
+                  <label class="field-label">Default Goal (min)</label>
+                  <input class="input" type="number" id="set-goal" min="10" max="480" />
+                </div>
+                <div>
+                  <label class="field-label">Mins per Token</label>
+                  <input class="input" type="number" id="set-mpt" min="1" max="30" />
+                </div>
+              </div>
+
+              <div class="inline-inputs">
+                <div>
+                  <label class="field-label">Jackpot Milestone (min)</label>
+                  <input class="input" type="number" id="set-milestone-min" min="15" max="360" />
+                </div>
+                <div>
+                  <label class="field-label">Jackpot Bonus (tokens)</label>
+                  <input class="input" type="number" id="set-milestone-bonus" min="5" max="200" />
+                </div>
+              </div>
+
+              <div class="inline-inputs">
+                <div>
+                  <label class="field-label">Leave Desk Delay (s)</label>
+                  <input class="input" type="number" id="set-desk-delay" min="4" max="60" />
+                </div>
+                <div>
+                  <label class="field-label">Phone Alert Delay (s)</label>
+                  <input class="input" type="number" id="set-phone-delay" min="2" max="30" />
+                </div>
+                <div>
+                  <label class="field-label">Look-Away Delay (s)</label>
+                  <input class="input" type="number" id="set-gaze-delay" min="4" max="60" />
+                </div>
+              </div>
+
+              <div class="inline-inputs">
+                <div>
+                  <label class="field-label">Min Reason Chars</label>
+                  <input class="input" type="number" id="set-min-chars" min="10" max="150" />
+                </div>
+                <div>
+                  <label class="field-label">Left Debt (min)</label>
+                  <input class="input" type="number" id="set-debt-desk" min="0" max="30" />
+                </div>
+                <div>
+                  <label class="field-label">Phone Debt (min)</label>
+                  <input class="input" type="number" id="set-debt-phone" min="0" max="30" />
+                </div>
+              </div>
+
+              <label class="toggle-row"><span>Enable Siren Alarm on Breach</span><input type="checkbox" id="set-alarm" /></label>
+              <label class="toggle-row"><span>Enable Voice Callout (TTS)</span><input type="checkbox" id="set-tts" /></label>
+              <label class="toggle-row"><span>Auto-Pause YouTube / YT Music on Breach</span><input type="checkbox" id="set-pause-media" /></label>
+              <label class="toggle-row"><span>Require Returning to Camera to Unlock</span><input type="checkbox" id="set-req-cam" /></label>
+
+              <div class="action-row">
+                <button class="btn primary" id="btn-save-settings">Save Guardrails</button>
+                <button class="btn ghost sm" id="btn-test-sound">Test Siren</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Extension & Distraction Lists</h3>
+            <div class="form-stack">
+              <label class="toggle-row"><span>Block YouTube Shorts (/shorts/*)</span><input type="checkbox" id="set-block-shorts" /></label>
+              <label class="toggle-row"><span>Focus Tube: Hide YouTube Home Feed</span><input type="checkbox" id="set-hide-feed" /></label>
+              <label class="toggle-row"><span>Focus Tube: Hide Sidebar Recommendations</span><input type="checkbox" id="set-hide-sidebar" /></label>
+
+              <label class="field-label">Blocked Websites (one domain per line)</label>
+              <textarea class="input textarea" id="set-blocked-domains" rows="6"></textarea>
+
+              <label class="field-label">Blocked Windows Apps (.exe, one per line)</label>
+              <textarea class="input textarea" id="set-blocked-apps" rows="5"></textarea>
+
+              <button class="btn primary" id="btn-save-lists">Save Blocklists</button>
+            </div>
+
+            <div class="info-box ext-box">
+              <strong>Browser Extension Setup (Chrome / Edge):</strong>
+              <ol>
+                <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>)</li>
+                <li>Turn on <strong>Developer mode</strong></li>
+                <li>Click <strong>Load unpacked</strong> and select:
+                  <div class="ext-copy-row">
+                    <code id="ext-path">FocusLock\extension</code>
+                    <button class="btn ghost sm" id="btn-copy-ext" type="button">Copy Path</button>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== FULLSCREEN BREACH CHECK-IN OVERLAY ===== -->
+  <div class="modal-backdrop breach-backdrop" id="breach-overlay" role="dialog" aria-modal="true" aria-labelledby="breach-title" style="display:none;">
+    <div class="breach-modal">
+      <div class="breach-kicker">FOCUS BREACH DETECTED</div>
+      <h2 id="breach-title">Left Desk</h2>
+      <p class="breach-detail" id="breach-detail">You stopped studying. Explain yourself to unlock.</p>
+
+      <div class="breach-stats">
+        <div><span>TIME AWAY</span><strong id="breach-away">0s</strong></div>
+        <div><span>DEBT ADDED</span><strong class="crimson" id="breach-debt">+3m</strong></div>
+        <div><span>TOKENS LOST</span><strong class="amber" id="breach-tok">-2</strong></div>
+        <div><span>COMBO</span><strong class="crimson">RESET 1.0x</strong></div>
+      </div>
+
+      <div class="breach-cam-note" id="breach-cam-note"></div>
+
+      <label class="field-label">Why did you leave / get distracted? (Saved forever to Wall of Shame)</label>
+      <textarea class="input textarea" id="breach-reason" rows="3" placeholder="Be honest — e.g. I picked up my phone to reply to a message and started scrolling..."></textarea>
+      <div class="char-hint" id="breach-char-hint">0 / 20 chars · No gibberish allowed</div>
+
+      <div id="pledge-wrap" style="display:none;">
+        <label class="field-label">Repeat Breach! Type this pledge verbatim:</label>
+        <div class="pledge-target" id="pledge-target"></div>
+        <input class="input" id="pledge-input" placeholder="Type pledge phrase exactly..." autocomplete="off" />
+      </div>
+
+      <div class="breach-error" id="breach-error"></div>
+
+      <button class="btn danger lg full" id="btn-resolve-breach">Submit Excuse & Lock Back In</button>
+    </div>
+  </div>
+
+  <!-- ===== BIO BREAK MODAL ===== -->
+  <div class="modal-backdrop" id="bio-modal" role="dialog" aria-modal="true" style="display:none;">
+    <div class="modal-card">
+      <h3>Quick Bio Break (3 min)</h3>
+      <p class="muted sm">1 free break per hour without penalty. Blocked entertainment sites stay locked.</p>
+      <input class="input" id="bio-reason" placeholder="Reason (e.g. bathroom and refilling water bottle)" />
+      <div class="breach-error" id="bio-error"></div>
+      <div class="action-row">
+        <button class="btn primary" id="btn-confirm-bio">Start Break</button>
+        <button class="btn ghost" id="btn-cancel-bio">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== QUIT SESSION FRICTION MODAL ===== -->
+  <div class="modal-backdrop" id="quit-modal" role="dialog" aria-modal="true" style="display:none;">
+    <div class="modal-card">
+      <h3>End Study Session Early?</h3>
+      <p class="muted sm" id="quit-identity-prompt">Are you someone who quits halfway, or someone who finishes what they started?</p>
+      <div class="info-box" id="quit-letter-replay" style="display:none;">
+        <strong>Your Past-Self Letter:</strong>
+        <p id="quit-letter-text"></p>
+      </div>
+      <div class="preset-row" id="quit-excuse-chips" aria-label="Select honest excuse">
+        <button class="chip" type="button" data-excuse="I chose scrolling over my future">Scrolling</button>
+        <button class="chip" type="button" data-excuse="I lacked discipline right now">Low discipline</button>
+        <button class="chip" type="button" data-excuse="I avoided a hard problem">Avoiding work</button>
+        <button class="chip" type="button" data-excuse="Genuinely unwell or burned out">Unwell / Burnout</button>
+      </div>
+      <label class="field-label">Type this exact phrase to confirm:</label>
+      <div class="pledge-target" id="quit-phrase-display">I am choosing to stop my study session</div>
+      <input class="input" id="quit-phrase-input" placeholder="Type exact phrase..." autocomplete="off" />
+      <label class="field-label">Why are you stopping early?</label>
+      <textarea class="input textarea" id="quit-reason-input" rows="2" placeholder="Write honest reason (15+ chars)..."></textarea>
+      <div class="breach-error" id="quit-error"></div>
+      <div class="action-row">
+        <button class="btn danger" id="btn-confirm-quit">Hold 3s to Give Up</button>
+        <button class="btn primary" id="btn-cancel-quit">Keep Studying</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAST-SELF LETTER MODAL ===== -->
+  <div class="modal-backdrop" id="letter-modal" role="dialog" aria-modal="true" style="display:none;">
+    <div class="modal-card">
+      <h3>Letter to Future You</h3>
+      <p class="muted sm">Write why you need to succeed. FocusLock will show these exact words back to you whenever you try to quit early.</p>
+      <textarea class="input textarea" id="letter-input" rows="4" placeholder="e.g. I promised myself I would stop letting late-night scrolling steal my exam prep..."></textarea>
+      <div class="action-row">
+        <button class="btn primary" id="btn-save-letter" type="button">Save Promise Letter</button>
+        <button class="btn ghost" id="btn-cancel-letter" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <!-- Confetti Canvas for 2-Hour Jackpot -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
