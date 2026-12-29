@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Site Locked — FocusLock</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="blocked-body">
+  <div class="blocked-card">
+    <div class="kicker">🔒 FOCUSLOCK ACTIVE</div>
+    <h1>Stay Locked In.</h1>
+    <p class="sub">
+      <strong id="b-domain">This site</strong> is blocked during your study session.
+    </p>
+
+    <div class="stats-grid">
+      <div><span>EARNED TOKENS</span><strong class="emerald" id="b-tokens">0.0</strong></div>
+      <div><span>STUDY DEBT</span><strong class="crimson" id="b-debt">0:00</strong></div>
+      <div><span>SESSION</span><strong class="cyan" id="b-timer">00:00:00</strong></div>
+    </div>
+
+    <div id="b-msg" class="msg"></div>
+
+    <div class="btn-group">
+      <button id="btn-spend-5" class="btn emerald">Spend 5 Tokens (Unlock 5m)</button>
+      <button id="btn-back-study" class="btn primary">Back to Study (Gemini)</button>
+    </div>
+
+    <div class="links-row">
+      <a href="https://www.google.com">Google</a>
+      <a href="https://www.youtube.com">YouTube (Study)</a>
+      <a href="https://music.youtube.com">YouTube Music</a>
+      <a href="http://127.0.0.1:8765">FocusLock Hub</a>
+    </div>
+  </div>
+  <script src="blocked.js"></script>
+</body>
+</html>
